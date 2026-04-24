@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dhruv Road Carrier</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-database.js"></script>
+<style>
+:root{--primary:#ff9800;--dark:#111;--light:#f5f5f5;}
+body{margin:0;font-family:'Poppins',sans-serif;background:var(--light);} 
+header{display:flex;justify-content:space-between;align-items:center;padding:15px 40px;background:var(--dark);color:white;position:sticky;top:0;} 
+nav a{color:white;margin:0 12px;text-decoration:none;font-weight:500;} 
+.hero{height:90vh;background:url('https://images.unsplash.com/photo-1601584115197-04ecc0da31d7') center/cover no-repeat;display:flex;flex-direction:column;justify-content:center;align-items:center;color:white;text-align:center;position:relative;} 
+.hero::before{content:"";position:absolute;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.6);} 
+.hero *{position:relative;z-index:1;} 
+.btn{background:var(--primary);color:white;padding:12px;border:none;border-radius:5px;cursor:pointer;} 
+section{padding:60px 40px;text-align:center;} 
+.services{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;} 
+.card{background:white;padding:25px;border-radius:10px;box-shadow:0 5px 15px rgba(0,0,0,0.1);} 
+form{max-width:600px;margin:auto;display:flex;flex-direction:column;gap:10px;} 
+input{padding:10px;border-radius:5px;border:1px solid #ccc;} 
+footer{background:var(--dark);color:white;text-align:center;padding:20px;} 
+</style>
+</head>
+<body>
+<header>
+<h2>Dhruv Road Carrier</h2>
+<nav>
+<a href="#">Home</a>
+<a href="#services">Services</a>
+<a href="#booking">Booking</a>
+</nav>
+</header>
+
+<section class="hero">
+<h1>Reliable Truck Transport</h1>
+<p>Safe, Fast & Efficient Goods Delivery</p>
+<a href="tel:9873638951"><button class="btn">Call Now</button></a>
+</section>
+
+<section id="services">
+<h2>Our Services</h2>
+<div class="services">
+<div class="card">Full Truck Load</div>
+<div class="card">Part Load</div>
+<div class="card">All India Transport</div>
+<div class="card">Warehouse</div>
+</div>
+</section>
+
+<section id="booking">
+<h2>Book Transport</h2>
+<form id="bookingForm">
+<input type="text" id="name" placeholder="Your Name" required>
+<input type="tel" id="phone" placeholder="Your Phone" required>
+<input type="text" id="pickup" placeholder="Pickup Location" required>
+<input type="text" id="drop" placeholder="Drop Location" required>
+<input type="text" id="goods" placeholder="Goods Type" required>
+<input type="number" id="weight" placeholder="Weight (tons)" required>
+<input type="date" id="date" required>
+<button class="btn" type="submit">Submit Booking</button>
+</form>
+<p id="successMsg" style="color:green;display:none;">Booking Submitted Successfully!</p>
+</section>
+
+<footer>
+<p>© 2026 Dhruv Road Carrier</p>
+</footer>
+
+<script>
+// 🔥 Replace with your Firebase config
+const firebaseConfig = {
+  apiKey: "YOUR_API_KEY",
+  authDomain: "YOUR_PROJECT.firebaseapp.com",
+  databaseURL: "https://YOUR_PROJECT.firebaseio.com",
+  projectId: "YOUR_PROJECT",
+  storageBucket: "YOUR_PROJECT.appspot.com",
+  messagingSenderId: "XXXX",
+  appId: "XXXX"
+};
+
+firebase.initializeApp(firebaseConfig);
+const db = firebase.database();
+
+// Form submit
+
+document.getElementById("bookingForm").addEventListener("submit", function(e){
+  e.preventDefault();
+
+  const data = {
+    name: document.getElementById("name").value,
+    phone: document.getElementById("phone").value,
+    pickup: document.getElementById("pickup").value,
+    drop: document.getElementById("drop").value,
+    goods: document.getElementById("goods").value,
+    weight: document.getElementById("weight").value,
+    date: document.getElementById("date").value
+  };
+
+  db.ref("bookings").push(data);
+
+  document.getElementById("successMsg").style.display = "block";
+  document.getElementById("bookingForm").reset();
+});
+</script>
+
+</body>
+</html>
